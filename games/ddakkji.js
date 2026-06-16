@@ -22,7 +22,7 @@ const DdakkjiGame = {
 
   config: {
     title: '딱지치기 — 따먹기 한판',
-    instruction: '모드(1P/2P)를 고르세요. 자기 차례에 바닥 딱지를 향해 위로 당겼다 놓아 내려치세요! 뒤집으면 한 번 더, 먼저 3장을 따면 승리.',
+    instruction: '모드(혼자 하기/둘이 하기)를 고르세요. 자기 차례에 바닥 딱지를 향해 위로 당겼다 놓아 내려치세요! 뒤집으면 한 번 더, 먼저 3장을 따면 승리.',
   },
 
   init(canvas) {
@@ -72,8 +72,8 @@ const DdakkjiGame = {
 
   // ── 모드/라운드 흐름 ──────────────────────
   _name(turn) {
-    if (this.mode === '2p') return turn === 'player' ? '1P' : '2P';
-    return turn === 'player' ? '나' : '상대';
+    if (this.mode === '2p') return turn === 'player' ? '철수' : '영희';
+    return turn === 'player' ? '나' : '동네 친구';
   },
 
   _startMode(mode) {
@@ -98,7 +98,7 @@ const DdakkjiGame = {
       this._setBanner(`${this._name(turn)} 차례 — 위로 당겼다 놓아 내려쳐!`, turn === 'player' ? '#1565c0' : '#6a1b9a');
     } else {
       this.phase = 'ai-aim';
-      this._setBanner('상대 차례', '#8e44ad');
+      this._setBanner(`${this._name('opponent')} 차례`, '#8e44ad');
       this._later(() => this._aiThrow(), 1100);
     }
     this._updateHUD();
@@ -287,7 +287,7 @@ const DdakkjiGame = {
   _updateHUD() {
     const el = document.getElementById('score-display');
     if (!el) return;
-    if (this.phase === 'menu' || !this.mode) { el.textContent = '모드를 선택하세요 (1P / 2P)'; return; }
+    if (this.phase === 'menu' || !this.mode) { el.textContent = '모드를 선택하세요 (혼자 하기 / 둘이 하기)'; return; }
     el.textContent = `${this._name('player')} ${this.playerScore} : ${this.oppScore} ${this._name('opponent')}  ·  먼저 ${this.goal}장`;
   },
 
@@ -550,8 +550,8 @@ const DdakkjiGame = {
 
         const bw = 200, bh = 100, gap = 24, by = H * 0.45;
         this.menuButtons = [
-          { mode: '1p', x: cx - bw - gap / 2, y: by, w: bw, h: bh, title: '1P 모드', sub: '컴퓨터와 대결', color: '#f0a93c' },
-          { mode: '2p', x: cx + gap / 2, y: by, w: bw, h: bh, title: '2P 모드', sub: '둘이서 번갈아', color: '#b07ad0' },
+          { mode: '1p', x: cx - bw - gap / 2, y: by, w: bw, h: bh, title: '혼자 하기', sub: '동네 친구와 대결', color: '#f0a93c' },
+          { mode: '2p', x: cx + gap / 2, y: by, w: bw, h: bh, title: '둘이 하기', sub: '서로 번갈아 대결', color: '#b07ad0' },
         ];
         this.menuButtons.forEach(b => {
           // 카드 배경 (에스프레소)

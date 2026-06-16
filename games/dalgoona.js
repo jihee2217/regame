@@ -1,15 +1,15 @@
 /* ── 달고나 (DalgoonaGame) ─────────────────────────
-   바늘로 모양 외곽선을 따라 긁어내는 트레이싱 게임 (3단계 진행).
+   바늘로 모양 외곽선을 따라 떼어내는 트레이싱 게임 (3단계 진행).
    - 평평한 달고나 판에 별/동그라미/세모/우산 모양이 찍혀 있음
    - 바늘(마우스/터치)을 누른 채 외곽선을 따라 드래그하면 그 부분이 긁힘
-   - 선을 벗어나 달고나 몸체를 긁으면 금이 가고 '성한 정도'가 깎임 → 0이면 실패
+   - 선을 벗어나 달고나 몸체를 긁으면 금이 가고 '목숨'이 깎임 → 0이면 실패
    - STAGE 1(쉬움) → 2(보통) → 3(어려움) 순으로, 갈수록 오차 허용↓·금↑·모양 복잡
    - 세 단계를 모두 통과하면 최종 성공 (Matter.js 미사용, 순수 Canvas 2D)
    ─────────────────────────────────────────────────── */
 window.DalgoonaGame = {
   config: {
     title: '달고나 — 3단계 도전',
-    instruction: '바늘을 누른 채 모양의 외곽선(점선)을 따라 긁어내세요! 선을 벗어나거나 너무 빨리 그으면 금이 갑니다. 단계가 오를수록 더 정확하고 천천히! 3단계를 모두 통과하면 성공.'
+    instruction: '바늘을 누른 채 모양의 외곽선(점선)을 따라 떼어내세요! 선을 벗어나거나 너무 빨리 누르면 금이 가고 목숨이 깎입니다. 단계가 오를수록 더 정확하고 천천히! 3단계를 모두 통과하면 성공.'
   },
 
   // 단계별 난이도
@@ -18,7 +18,7 @@ window.DalgoonaGame = {
   //  offScale : 선을 벗어난 거리당 데미지
   //  maxSpeed : 이보다 빨리 그으면 과속 → 금 (작을수록 천천히 해야 함)
   //  speedScale: 과속 정도당 데미지
-  //  start    : 시작 '성함'(체력) 예산 — 작을수록 허용 실수 적음
+  //  start    : 시작 '목숨'(체력) 예산 — 작을수록 허용 실수 적음
   //  단계별로 고정된 모양 — 실루엣이 확실히 구분됨 (동그라미 → 별 → 우산)
   LEVELS: [
     { name: '쉬움',   shapes: ['circle'],   carveR: 18, safeR: 26, offScale: 0.06, maxSpeed: 40, speedScale: 0.02, dmgCap: 2.5, win: 0.93, scale: 1.00, start: 100 },
@@ -292,7 +292,7 @@ window.DalgoonaGame = {
   _updateScore() {
     if (this.state !== 'playing') return;
     const el = document.getElementById('score-display');
-    if (el) el.textContent = `STAGE ${this.stage + 1}/3 (${this.levelName}) · ${this.shapeName} · 긁기 ${Math.round(this.carvedCount / this.total * 100)}% · 성함 ${Math.round(this.integrity / this.maxIntegrity * 100)}%`;
+    if (el) el.textContent = `STAGE ${this.stage + 1}/3 (${this.levelName}) · ${this.shapeName} · 떼기 ${Math.round(this.carvedCount / this.total * 100)}% · 목숨 ${Math.round(this.integrity / this.maxIntegrity * 100)}%`;
   },
 
   // ── 렌더 ─────────────────────────────────
@@ -378,8 +378,8 @@ window.DalgoonaGame = {
     }
 
     // HUD
-    this._drawBar(12, 40, '긁기', this.carvedCount / this.total, '#66bb6a');
-    this._drawBar(12, 70, '성함', this.integrity / this.maxIntegrity, this.integrity > this.maxIntegrity * 0.4 ? '#42a5f5' : '#ef5350');
+    this._drawBar(12, 40, '떼기', this.carvedCount / this.total, '#66bb6a');
+    this._drawBar(12, 70, '목숨', this.integrity / this.maxIntegrity, this.integrity > this.maxIntegrity * 0.4 ? '#42a5f5' : '#ef5350');
 
     // 단계 표시 (상단 중앙) + 단계 점
     ctx.save();
@@ -395,7 +395,7 @@ window.DalgoonaGame = {
     // 모양 안내
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.font = '700 19px OngleipKonkon, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-    ctx.fillText(`${this.shapeName} 모양 따라 긁기`, W - 14, 16);
+    ctx.fillText(`${this.shapeName} 모양 따라 떼기`, W - 14, 16);
 
     // 오버레이
     if (this.state === 'stageclear') {

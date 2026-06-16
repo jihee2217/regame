@@ -17,7 +17,7 @@ const MarblesGame = {
 
   config: {
     title: '구슬치기 — 따먹기 한판',
-    instruction: '모드(1P/2P)를 고르세요. 내 차례에 흰 구슬을 드래그해 원 안의 구슬을 밖으로 쳐내면 따먹습니다. 쳐내면 한 번 더, 먼저 과반을 따면 승리!',
+    instruction: '모드(혼자 하기/둘이 하기)를 고르세요. 내 차례에 흰 구슬을 드래그해 원 안의 구슬을 밖으로 쳐내면 따먹습니다. 쳐내면 한 번 더, 먼저 과반을 따면 승리!',
   },
 
   init(canvas) {
@@ -64,8 +64,8 @@ const MarblesGame = {
 
   // ── 모드/라운드 ───────────────────────────
   _name(turn) {
-    if (this.mode === '2p') return turn === 'player' ? '1P' : '2P';
-    return turn === 'player' ? '나' : '상대';
+    if (this.mode === '2p') return turn === 'player' ? '철수' : '영희';
+    return turn === 'player' ? '나' : '동네 친구';
   },
 
   _startMode(mode) {
@@ -283,7 +283,7 @@ const MarblesGame = {
   _updateHUD() {
     const el = document.getElementById('score-display');
     if (!el) return;
-    if (this.phase === 'menu' || !this.mode) { el.textContent = '모드를 선택하세요 (1P / 2P)'; return; }
+    if (this.phase === 'menu' || !this.mode) { el.textContent = '모드를 선택하세요 (혼자 하기 / 둘이 하기)'; return; }
     el.textContent = `${this._name('player')} ${this.playerScore} : ${this.oppScore} ${this._name('opponent')}  ·  먼저 ${Math.floor(this.total / 2) + 1}개`;
   },
 
@@ -431,8 +431,8 @@ const MarblesGame = {
 
         const bw = 210, bh = 108, gap = 28, by = H * 0.45;
         this.menuButtons = [
-          { mode: '1p', x: cx - bw - gap / 2, y: by, w: bw, h: bh, title: '1P', sub: '컴퓨터와 대결', color: '#42a5f5' },
-          { mode: '2p', x: cx + gap / 2, y: by, w: bw, h: bh, title: '2P', sub: '둘이서 번갈아', color: '#ab47bc' },
+          { mode: '1p', x: cx - bw - gap / 2, y: by, w: bw, h: bh, title: '혼자 하기', sub: '동네 친구와 대결', color: '#42a5f5' },
+          { mode: '2p', x: cx + gap / 2, y: by, w: bw, h: bh, title: '둘이 하기', sub: '서로 번갈아 대결', color: '#ab47bc' },
         ];
         this.menuButtons.forEach(b => {
           ctx.fillStyle = 'rgba(255,255,255,0.97)'; ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 16); ctx.fill();

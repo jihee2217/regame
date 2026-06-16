@@ -1,8 +1,8 @@
 /* ── 사방치기 (HopscotchGame) ────────────
-   1) 던지기: 아래에서 당겨 돌을 포물선으로 "던져" 목표 칸에 넣는다 (로브).
+   1) 던지기: 아래에서 당겨 망을 포물선으로 "던져" 목표 칸에 넣는다 (로브).
    2) 깽깽이: 성공하면 균형 막대 타이밍에 맞춰 Space(또는 탭)로 한 칸씩
-      깽깽이로 코스를 오르내린다. 돌 칸은 건너뛰고, 끝까지 갔다 돌아와
-      돌을 주워 베이스로 복귀하면 그 칸 통과. 1→7칸 모두 클리어하면 승리.
+      깽깽이로 코스를 오르내린다. 망 칸은 건너뛰고, 끝까지 갔다 돌아와
+      망을 주워 베이스로 복귀하면 그 칸 통과. 1→7칸 모두 클리어하면 승리.
    ─────────────────────────────────────────── */
 const HopscotchGame = {
   engine: null, render: null, runner: null,
@@ -23,7 +23,7 @@ const HopscotchGame = {
 
   config: {
     title: '사방치기',
-    instruction: '아래 점선 밑에서 돌을 잡고 던질 방향(위쪽 칸)으로 끌었다 놓으세요. 멀리 끌수록 멀리 날아갑니다(착지 지점 링 참고). 성공하면 Space(또는 탭)로 깽깽이! 균형 막대가 초록일 때 눌러 한 칸씩 뛰어, 끝까지 갔다 돌아와 돌을 주워오면 통과!',
+    instruction: '아래 점선 밑에서 망을 잡고 던질 방향(위쪽 칸)으로 끌었다 놓으세요. 멀리 끌수록 멀리 날아갑니다(착지 지점 링 참고). 성공하면 Space(또는 탭)로 깽깽이! 균형 막대가 초록일 때 눌러 한 칸씩 뛰어, 끝까지 갔다 돌아와 망을 주워오면 통과!',
   },
 
   init(canvas) {
@@ -176,7 +176,7 @@ const HopscotchGame = {
     const inX = Math.abs(this.stone.x - target.x) < target.w / 2 - 9;
     const inY = Math.abs(this.stone.y - target.y) < target.h / 2 - 8;
     if (inX && inY) {
-      // 칸에 정확히 안착 → 돌을 칸 중앙으로 살짝 정렬하고 깽깽이 시작
+      // 칸에 정확히 안착 → 망을 칸 중앙으로 살짝 정렬하고 깽깽이 시작
       this.stone.x = target.x; this.stone.y = target.y;
       this.lastResultMsg = '⭐ 명중! 이제 깽깽이 (Space/탭)';
       this.lastResultColor = '#66bb6a';
@@ -199,7 +199,7 @@ const HopscotchGame = {
 
     // 경로(정거장 인덱스): 베이스 위로 1..5, 다시 4..1, 베이스(0)
     let route = [1, 2, 3, 4, 5, 4, 3, 2, 1, 0];
-    // 돌이 외발 칸이면 그 정거장은 밟지 못함 → 경로에서 제외(leap)
+    // 망이 외발 칸이면 그 정거장은 밟지 못함 → 경로에서 제외(leap)
     if (single) route = route.filter(s => s !== stoneStation);
 
     this.hop = {
@@ -232,7 +232,7 @@ const HopscotchGame = {
       const g = this.GRID[st.cells[0]];
       return { x: g.x, y: g.y };
     }
-    // 두 칸 줄: 돌이 한쪽에 있으면 반대쪽(외발), 아니면 가운데(양발)
+    // 두 칸 줄: 망이 한쪽에 있으면 반대쪽(외발), 아니면 가운데(양발)
     const [a, b] = st.cells;
     if (stoneCell === a) return { x: this.GRID[b].x, y: this.GRID[b].y };
     if (stoneCell === b) return { x: this.GRID[a].x, y: this.GRID[a].y };
@@ -282,7 +282,7 @@ const HopscotchGame = {
     if (h.passedTop && !h.pickedUp && toStation === h.pickupStation) {
       h.pickedUp = true;
       this.stone.carried = true;
-      this.lastResultMsg = '돌을 주웠어요! 베이스로 복귀하세요';
+      this.lastResultMsg = '망을 주웠어요! 베이스로 복귀하세요';
       this.lastResultColor = '#66bb6a';
       this._playDing();
     }
@@ -296,7 +296,7 @@ const HopscotchGame = {
       const t = Math.min(1, (performance.now() / 1000 - a.t0) / a.dur);
       h.pos = { x: a.from.x + (a.to.x - a.from.x) * t, y: a.from.y + (a.to.y - a.from.y) * t };
       h.hopZ = Math.sin(t * Math.PI) * 26;
-      // 돌을 들고 있으면 같이 이동
+      // 망을 들고 있으면 같이 이동
       if (this.stone.carried) { this.stone.x = h.pos.x; this.stone.y = h.pos.y; }
       if (t >= 1) { h.anim = null; h.hopZ = 0; }
       return;
@@ -410,7 +410,7 @@ const HopscotchGame = {
       }
     }
 
-    // 돌 (들고 있지 않을 때만 따로 그림 — z높이/그림자)
+    // 망 (들고 있지 않을 때만 따로 그림 — z높이/그림자)
     if (!this.stone.carried) this._drawStone(ctx);
 
     // 깽깽이 캐릭터
@@ -442,7 +442,7 @@ const HopscotchGame = {
     ctx.ellipse(s.x, s.y, 18 * sc, 9 * sc, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    // 돌 본체 (z만큼 위로)
+    // 망 본체 (z만큼 위로)
     ctx.save();
     ctx.translate(s.x, s.y - s.z);
     ctx.rotate(s.angle);
@@ -464,7 +464,7 @@ const HopscotchGame = {
     // 그림자
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
     ctx.beginPath(); ctx.ellipse(x, y + 12, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
-    // 들고 있는 돌
+    // 들고 있는 망
     if (this.stone.carried) {
       ctx.fillStyle = '#8a8070';
       ctx.beginPath(); ctx.roundRect(x + 8, y - z - 6, 16, 11, 3); ctx.fill();

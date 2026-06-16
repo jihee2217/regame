@@ -7,7 +7,7 @@
 window.BiseokGame = {
   config: {
     title: "비석치기",
-    instruction: "왼쪽에 있는 내 돌을 마우스로 드래그해서 던져보세요! 오른쪽에 서 있는 비석을 맞춰 쓰러뜨리면 승리합니다."
+    instruction: "왼쪽에 있는 내 망돌을 마우스로 드래그해서 던져보세요! 오른쪽에 서 있는 비석을 맞춰 쓰러뜨리면 승리합니다."
   },
   engine: null, render: null, runner: null,
   state: 'playing', // 'playing', 'won', 'lost'
@@ -73,7 +73,7 @@ window.BiseokGame = {
     Matter.Events.on(this.engine, 'beforeUpdate', this._update.bind(this));
     Matter.Events.on(this.engine, 'collisionStart', this._handleCollision.bind(this));
 
-    document.getElementById('score-display').textContent = '상태: 내 돌을 드래그해서 던지세요!';
+    document.getElementById('score-display').textContent = '상태: 내 망돌을 드래그해서 던지세요!';
 
     Matter.Runner.run(this.runner = Matter.Runner.create(), this.engine);
     Matter.Render.run(this.render);
