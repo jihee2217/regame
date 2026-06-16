@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:3000/ -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>되살아난 골목 — 7080 놀이문화 체험</title>
+  <meta name="description" content="1970~80년대 한국의 골목, 문방구, 놀이터를 플랫 일러스트와 Matter.js 물리 시뮬레이션으로 체험하는 인터랙티브 아카이브">
+  <link rel="stylesheet" href="./되살아난 골목 — 7080 놀이문화 체험_files/pretendard.css">
+  <link rel="stylesheet" href="./되살아난 골목 — 7080 놀이문화 체험_files/style.css">
+</head>
+
+<body>
+
+  <!-- ══ HEADER ══════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-left">
+      <h1 class="site-title">되살아난 골목</h1>
+      <span class="site-sub">1970 · 80년대 한국의 놀이문화</span>
+    </div>
+    <div class="header-right">
+      <button class="archive-fab" id="archive-fab">도감</button>
+      <div class="zone-nav">
+        <button class="zone-dot" data-zone="0" aria-label="문방구"></button>
+        <button class="zone-dot active" data-zone="1" aria-label="골목"></button>
+        <button class="zone-dot" data-zone="2" aria-label="놀이터"></button>
+      </div>
+      <button class="sound-btn" id="sound-btn" aria-label="배경음 켜기/끄기">🔇</button>
+    </div>
+  </header>
+
+  <!-- ══ PANORAMA ════════════════════════════════════════ -->
+  <main class="panorama-container" id="panorama-container">
+    <div class="panorama-track">
+
+      <!-- ▌ZONE 1: 문방구 ─────────────────────────────── -->
+      <section class="zone" id="zone-0">
+
+        <!-- Sprite-based background: 우리 문방구 -->
+        <!-- Sprite container -->
+        <div class="shop-sprite" id="shop-sprite">
+          <!-- Invisible click zones positioned over the sprite -->
+          <!-- 뽑기 클릭존 (이미지 자체가 버튼) -->
+          <img src="./되살아난 골목 — 7080 놀이문화 체험_files/gacha.png" class="sprite-obj obj-gacha" id="obj-gacha" alt="행운의 뽑기" onclick="openGame(&#39;gacha&#39;)" role="button" tabindex="0">
+          
+          <!-- 달고나 클릭존 (이미지 자체가 버튼) -->
+          <img src="./되살아난 골목 — 7080 놀이문화 체험_files/dalgona.png" class="sprite-obj obj-dalgoona" id="obj-dalgoona" alt="달고나 화덕" onclick="openGame(&#39;dalgoona&#39;)" role="button" tabindex="0">
+        </div>
+
+        <!-- Zone label -->
+        <div class="zone-label">
+          <div class="zone-label-name">문방구</div>
+          <div class="zone-label-desc">10원짜리 불량식품, 100원짜리 뽑기 기계…<br>문방구는 아이들의 유일한 판타지였다.</div>
+        </div>
+
+      </section>
+
+      <!-- ▌ZONE 2: 골목 ───────────────────────────────── -->
+      <section class="zone" id="zone-1">
+
+        <!-- Sprite-based background: 골목 -->
+        <div class="golmok-sprite" id="golmok-sprite" style="
+    width: 2020px;
+">
+          <!--
+            golmok.png 파노라마 이미지 위에 놀이별 클릭존
+            이미지 기준 좌표 (% = 이미지 전체 대비)
+            배경: auto 100%, center top
+
+            대략적인 이미지 내 놀이 위치:
+            - 딱지치기  : 좌하단   x:5~20%,  y:65~95%
+            - 구슬치기  : 중앙좌   x:18~34%, y:55~85%
+            - 팽이치기  : 좌상단   x:23~36%, y:28~62%
+            - 줄넘기    : 중상단   x:34~52%, y:18~60%
+            - 고무줄놀이: 중상단우 x:50~68%, y:18~55%
+            - 공기놀이  : 중앙     x:34~55%, y:52~80%
+            - 사방치기  : 중하단   x:38~58%, y:68~98%
+            - 줄다리기  : 우하단   x:55~82%, y:62~92%
+            - 비석치기  : 우하단끝 x:78~98%, y:62~95%
+          -->
+
+          <!-- 딱지치기 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-ddakkji" aria-label="딱지치기" onclick="openGame(&#39;ddakkji&#39;)"></button>
+
+          <!-- 구슬치기 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-marbles" aria-label="구슬치기" onclick="openGame(&#39;marbles&#39;)"></button>
+
+          <!-- 팽이치기 (준비 중) -->
+          <button class="golmok-hotspot" id="hspot-paengyi" aria-label="팽이치기" onclick="openGame(&#39;paengyi&#39;)"></button>
+
+          <!-- 줄넘기 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-jump" aria-label="줄넘기" onclick="openGame(&#39;jump&#39;)"></button>
+
+          <!-- 고무줄놀이 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-rubber" aria-label="고무줄놀이" onclick="openGame(&#39;rubber&#39;)"></button>
+
+          <!-- 공기놀이 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-gonggi" aria-label="공기놀이" onclick="openGame(&#39;gonggi&#39;)"></button>
+
+          <!-- 사방치기 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-hopscotch" aria-label="사방치기" onclick="openGame(&#39;hopscotch&#39;)"></button>
+
+          <!-- 줄다리기 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-tug" aria-label="줄다리기" onclick="openGame(&#39;tug&#39;)"></button>
+
+          <!-- 비석치기 (게임 있음) -->
+          <button class="golmok-hotspot" id="hspot-biseok" aria-label="비석치기" onclick="openGame(&#39;biseok&#39;)"></button>
+        </div>
+
+        <div class="zone-label">
+          <div class="zone-label-name">골목</div>
+          <div class="zone-label-desc">아스팔트가 있기 전, 골목 바닥은 놀이판이었다.<br>금을 긋고 경계를 만들면 골목은 진지한 무대가 됐다.</div>
+        </div>
+
+        <div class="zone-bottom">
+          <button class="game-btn" id="btn-ddakkji" onclick="openGame(&#39;ddakkji&#39;)">🃏 딱지치기</button>
+          <button class="game-btn" id="btn-marbles" onclick="openGame(&#39;marbles&#39;)">🔵 구슬치기</button>
+          <button class="game-btn" id="btn-hopscotch" onclick="openGame(&#39;hopscotch&#39;)">🪨 사방치기</button>
+          <button class="game-btn" id="btn-gonggi" onclick="openGame(&#39;gonggi&#39;)">🖐 공기놀이</button>
+          <button class="game-btn" id="btn-paengyi" onclick="openGame(&#39;paengyi&#39;)">🌀 팽이치기</button>
+          <button class="game-btn" id="btn-jump" onclick="openGame(&#39;jump&#39;)">🪢 줄넘기</button>
+          <button class="game-btn" id="btn-rubber" onclick="openGame(&#39;rubber&#39;)">🎀 고무줄놀이</button>
+          <button class="game-btn" id="btn-tug" onclick="openGame(&#39;tug&#39;)">💪 줄다리기</button>
+          <button class="game-btn" id="btn-biseok" onclick="openGame(&#39;biseok&#39;)">🪨 비석치기</button>
+        </div>
+      </section>
+
+      <!-- ▌ZONE 3: 놀이터 ─────────────────────────────── -->
+      <section class="zone" id="zone-2">
+
+        <!-- Sprite-based background: 놀이터 -->
+        <div class="playground-sprite" id="playground-sprite">
+          <!--
+            playground.png 파노라마 이미지 위 기구별 클릭존
+            배경: auto 100%, center top
+
+            이미지 내 기구 위치 (이미지 전체 % 기준):
+            - 그네       : x:14~34%, y:18~82%
+            - 시소       : x:5~40%,  y:62~96%
+            - 정글짐     : x:40~62%, y:20~82%
+            - 미끄럼틀   : x:62~85%, y:18~82%
+            - 뺑뺑이     : x:58~82%, y:54~96%
+          -->
+
+          <!-- 그네 (게임 있음) -->
+          <button class="playground-hotspot" id="hspot-swing" aria-label="그네" onclick="openGame(&#39;swing&#39;)"></button>
+
+          <!-- 시소 (게임 있음) -->
+          <button class="playground-hotspot" id="hspot-seesaw" aria-label="시소" onclick="openGame(&#39;seesaw&#39;)"></button>
+
+          <!-- 정글짐 (게임 있음) -->
+          <button class="playground-hotspot" id="hspot-junglgym" aria-label="정글짐" onclick="openGame(&#39;junglegym&#39;)"></button>
+
+          <!-- 미끄럼틀 (게임 있음) -->
+          <button class="playground-hotspot" id="hspot-slide" aria-label="미끄럼틀" onclick="openGame(&#39;slide&#39;)"></button>
+
+          <!-- 뺑뺑이 (게임 있음) -->
+          <button class="playground-hotspot" id="hspot-spinner" aria-label="뺑뺑이" onclick="openGame(&#39;spinner&#39;)"></button>
+        </div>
+
+        <div class="zone-label">
+          <div class="zone-label-name">놀이터</div>
+          <div class="zone-label-desc">철제 뺑뺑이는 녹슬어 삐걱거렸다.<br>그 삐걱거림이야말로 여름 오후의 소리였다.</div>
+        </div>
+
+        <div class="zone-bottom">
+          <button class="game-btn" id="btn-spinner" onclick="openGame(&#39;spinner&#39;)">🌀 뺑뺑이</button>
+          <button class="game-btn" id="btn-swing" onclick="openGame(&#39;swing&#39;)">🪂 그네</button>
+          <button class="game-btn" id="btn-seesaw" onclick="openGame(&#39;seesaw&#39;)">⚖️ 시소</button>
+          <button class="game-btn" id="btn-junglegym" onclick="openGame(&#39;junglegym&#39;)">🧱 정글짐</button>
+          <button class="game-btn" id="btn-slide" onclick="openGame(&#39;slide&#39;)">🛝 미끄럼틀</button>
+        </div>
+      </section>
+
+    </div><!-- /panorama-track -->
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint" id="scroll-hint" style="opacity: 0;">좌우로 스크롤 →</div>
+  </main>
+
+
+  <!-- ══ GAME MODAL ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-instruction" id="modal-instruction"></p>
+        </div>
+        <button class="modal-close" onclick="closeGame()" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+      </div>
+      <div class="modal-footer">
+        <span id="score-display"></span>
+        <button class="reset-btn" onclick="resetGame()">다시 하기</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ ARCHIVE OVERLAY ════════════════════════════════ -->
+  <div class="archive-overlay" id="archive-overlay">
+    <div class="archive-content">
+      <button class="archive-close" id="archive-close">✕</button>
+      <h2 class="archive-h">놀이 도감</h2>
+      <p class="archive-sub">그 시절 골목과 놀이터에서 만날 수 있었던 놀이들</p>
+      <div class="archive-grid">
+
+        <div class="archive-card">
+          <div class="archive-card-icon">🎰</div>
+          <div class="archive-card-title">문방구 뽑기</div>
+          <div class="archive-card-zone">문방구</div>
+          <div class="archive-card-desc">100원을 넣고 레버를 돌리면 칸막이 안의 공들이 움직이며 어떤 상품이 나올지 결정됐다. 당첨되면 딱지, 스티커, 불량식품 같은 것들을
+            받았다.</div>
+          <span class="archive-play-link" data-play="gacha">▶ 해보기</span>
+        </div>
+
+        <div class="archive-card">
+          <div class="archive-card-icon">🃏</div>
+          <div class="archive-card-title">딱지치기</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">종이를 접어 만든 딱지를 바닥에 놓고, 자기 딱지로 힘껏 내리쳐서 뒤집으면 따는 게임. 바람의 세기와 각도가 승패를 갈랐다.</div>
+          <span class="archive-play-link" data-play="ddakkji">▶ 해보기</span>
+        </div>
+
+        <div class="archive-card">
+          <div class="archive-card-icon">🔵</div>
+          <div class="archive-card-title">구슬치기</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">땅에 원을 그리고 구슬을 넣은 뒤, 밖에서 자기 구슬로 쳐서 원 안의 구슬을 밖으로 내보내면 그 구슬을 가졌다. 탄성과 조준이 핵심.
+          </div>
+          <span class="archive-play-link" data-play="marbles">▶ 해보기</span>
+        </div>
+
+        <div class="archive-card">
+          <div class="archive-card-icon">🪨</div>
+          <div class="archive-card-title">사방치기</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">바닥에 격자를 그리고 돌을 순서대로 칸에 던진 뒤 한 발로 뛰어 돌아오는 게임. 돌이 선 위에 닿으면 실격이었다.</div>
+          <span class="archive-play-link" data-play="hopscotch">▶ 해보기</span>
+        </div>
+
+        <div class="archive-card">
+          <div class="archive-card-icon">🖐</div>
+          <div class="archive-card-title">공기놀이</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">다섯 개의 작은 공기알을 던지고 받으며 단계를 올리는 게임. 손재주와 순발력이 필요했다. 플라스틱 공기알 속에 쇳조각이 들어있어 묵직한 소리가 났다.</div>
+          <span class="archive-play-link" data-play="gonggi">▶ 해보기</span>
+        </div>
+
+        <div class="archive-card">
+          <div class="archive-card-icon">🌀</div>
+          <div class="archive-card-title">뺑뺑이</div>
+          <div class="archive-card-zone">놀이터</div>
+          <div class="archive-card-desc">십자형 철제 구조물이 중심 축을 기준으로 회전하는 놀이기구. 빨리 돌리면 원심력으로 떨어질 것 같은 스릴이 있었다. 철 가루와 녹 내음이
+            기억난다.</div>
+          <span class="archive-play-link" data-play="spinner">▶ 해보기</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- ══ COMING-SOON MODAL (공통 — 준비 중 놀이용) ══════ -->
+  <div class="coming-overlay" id="coming-overlay" role="dialog" aria-modal="true">
+    <div class="coming-modal">
+      <button class="coming-close" id="coming-close" aria-label="닫기">✕</button>
+      <div class="coming-emoji" id="coming-emoji">🎮</div>
+      <h2 class="coming-title" id="coming-title">게임 제목</h2>
+      <div class="coming-desc" id="coming-desc">설명</div>
+      <div class="coming-badge">🚧 게임 준비 중</div>
+      <p class="coming-note">곧 출시됩니다!</p>
+    </div>
+  </div>
+
+
+  <!-- ══ SCRIPTS ═════════════════════════════════════════ -->
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/matter.min.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/dalgoona.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/paengyi.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/jump.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/rubber.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/tug.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/biseok.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/swing.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/seesaw.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/junglegym.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/slide.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/gacha.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/ddakkji.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/marbles.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/hopscotch.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/spinner.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/gonggi.js"></script>
+  <script src="./되살아난 골목 — 7080 놀이문화 체험_files/main.js"></script>
+
+
+</body></html>

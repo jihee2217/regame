@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>되살아난 골목 — 7080 놀이문화 체험</title>
+  <meta name="description" content="1970~80년대 한국의 골목, 문방구, 놀이터를 플랫 일러스트와 Matter.js 물리 시뮬레이션으로 체험하는 인터랙티브 아카이브">
+  <link rel="preload" href="fonts/Ownglyph_corncorn-Rg.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ══ HEADER ══════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-left">
+      <h1 class="site-title">되살아난 골목</h1>
+      <span class="site-sub">1970 · 80년대 한국의 놀이문화</span>
+    </div>
+    <div class="header-right">
+      <button class="archive-fab" id="archive-fab">도감</button>
+      <div class="zone-nav">
+        <button class="zone-dot active" data-zone="0" aria-label="문방구"></button>
+        <button class="zone-dot" data-zone="1" aria-label="골목"></button>
+        <button class="zone-dot" data-zone="2" aria-label="놀이터"></button>
+      </div>
+      <button class="sound-btn" id="sound-btn" aria-label="배경음 켜기/끄기">🔇</button>
+    </div>
+  </header>
+
+  <!-- ══ PANORAMA ════════════════════════════════════════ -->
+  <main class="panorama-container" id="panorama-container">
+    <div class="panorama-world" id="panorama-world">
+      <!-- 통합 전체 배경 이미지 -->
+      <img src="images/background.png" class="world-bg" alt="우리 동네 파노라마">
+
+      <!-- ========================================== -->
+      <!-- 오브젝트 (버튼들) -->
+      <!-- 위치값(left, bottom 등)은 css에서 각자 지정 -->
+      <!-- ========================================== -->
+      
+      <!-- 뽑기 -->
+      <img
+        src="images/gacha.png"
+        class="sprite-obj obj-gacha"
+        id="obj-gacha"
+        alt="행운의 뽑기"
+        onclick="openGame('gacha')"
+        role="button"
+        tabindex="0"
+      >
+      
+      <!-- 달고나 -->
+      <img
+        src="images/dalgona.png"
+        class="sprite-obj obj-dalgoona"
+        id="obj-dalgoona"
+        alt="달고나 화덕"
+        onclick="openGame('dalgoona')"
+        role="button"
+        tabindex="0"
+      >
+
+      <!-- 골목 놀이 핫스팟 (나중에 이미지로 교체할 수 있도록 공통 클래스 적용) -->
+      <!-- 딱지치기 (이미지 자체가 버튼) -->
+      <img
+        src="images/ddakkji.png"
+        class="sprite-obj obj-ddakkji"
+        id="obj-ddakkji"
+        alt="딱지치기"
+        onclick="openGame('ddakkji')"
+        role="button"
+        tabindex="0"
+      >
+      <button class="golmok-hotspot" id="hspot-marbles" aria-label="구슬치기" onclick="openGame('marbles')"></button>
+      <button class="golmok-hotspot" id="hspot-paengyi" aria-label="팽이치기" onclick="openGame('paengyi')"></button>
+      <button class="golmok-hotspot" id="hspot-jump" aria-label="줄넘기" onclick="openGame('jump')"></button>
+      <button class="golmok-hotspot" id="hspot-rubber" aria-label="고무줄놀이" onclick="openGame('rubber')"></button>
+      <!-- 공기놀이 (이미지 자체가 버튼) -->
+      <img
+        src="images/gonggi.png"
+        class="sprite-obj obj-gonggi"
+        id="obj-gonggi"
+        alt="공기놀이"
+        onclick="openGame('gonggi')"
+        role="button"
+        tabindex="0"
+      >
+      <button class="golmok-hotspot" id="hspot-hopscotch" aria-label="사방치기" onclick="openGame('hopscotch')"></button>
+      <button class="golmok-hotspot" id="hspot-tug" aria-label="줄다리기" onclick="openGame('tug')"></button>
+      <button class="golmok-hotspot" id="hspot-biseok" aria-label="비석치기" onclick="openGame('biseok')"></button>
+
+      <!-- 놀이터 기구 핫스팟 -->
+      <button class="playground-hotspot" id="hspot-swing" aria-label="그네" onclick="openGame('swing')"></button>
+      <button class="playground-hotspot" id="hspot-seesaw" aria-label="시소" onclick="openGame('seesaw')"></button>
+      <button class="playground-hotspot" id="hspot-junglgym" aria-label="정글짐" onclick="openGame('junglegym')"></button>
+      <button class="playground-hotspot" id="hspot-slide" aria-label="미끄럼틀" onclick="openGame('slide')"></button>
+      <button class="playground-hotspot" id="hspot-spinner" aria-label="뺑뺑이" onclick="openGame('spinner')"></button>
+
+    </div><!-- /panorama-world -->
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint" id="scroll-hint">좌우로 탐험해 보세요</div>
+  </main>
+
+
+  <!-- ══ GAME MODAL ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-instruction" id="modal-instruction"></p>
+        </div>
+        <button class="modal-close" onclick="closeGame()" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+      </div>
+      <div class="modal-footer">
+        <div id="score-display"></div>
+        <button class="reset-btn" onclick="resetGame()">↺ 다시 하기</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ ARCHIVE OVERLAY ════════════════════════════════ -->
+  <div class="archive-overlay" id="archive-overlay">
+    <div class="archive-content">
+      <button class="archive-close" id="archive-close">✕</button>
+      <div class="archive-header-row">
+        <div>
+          <h2 class="archive-h">놀이 도감</h2>
+          <p class="archive-sub">그 시절 골목과 놀이터에서 만날 수 있었던 놀이들</p>
+        </div>
+        <div class="archive-filter">
+          <button class="filter-tag active" data-filter="all">전체</button>
+          <button class="filter-tag" data-filter="문방구">문방구</button>
+          <button class="filter-tag" data-filter="골목">골목</button>
+        </div>
+      </div>
+
+      <div class="archive-grid">
+
+        <div class="archive-card" data-zone="문방구">
+          <div class="archive-card-icon">🎰</div>
+          <div class="archive-card-title">문방구 뽑기</div>
+          <div class="archive-card-zone">문방구</div>
+          <div class="archive-card-desc">100원을 넣고 레버를 돌리면 칸막이 안의 공들이 움직이며 어떤 상품이 나올지 결정됐다. 당첨되면 딱지, 스티커, 불량식품 같은 것들을 받았다.</div>
+          <button class="archive-play-btn" data-play="gacha">▶&nbsp;해보기</button>
+        </div>
+
+        <div class="archive-card" data-zone="문방구">
+          <div class="archive-card-icon">🍯</div>
+          <div class="archive-card-title">달고나</div>
+          <div class="archive-card-zone">문방구</div>
+          <div class="archive-card-desc">설탕을 녹이고 소다를 넣어 부풀린 뒤 모양 틀을 찍었다. 바늘로 테두리를 따라 모양을 깨지 않고 떼어내면 하나 더 받을 수 있었다.</div>
+          <button class="archive-play-btn" data-play="dalgoona">▶&nbsp;해보기</button>
+        </div>
+
+        <div class="archive-card" data-zone="골목">
+          <div class="archive-card-icon">🃏</div>
+          <div class="archive-card-title">딱지치기</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">종이를 접어 만든 딱지를 바닥에 놓고, 자기 딱지로 힘껏 내리쳐서 뒤집으면 따는 게임. 바람의 세기와 각도가 승패를 갈랐다.</div>
+          <button class="archive-play-btn" data-play="ddakkji">▶&nbsp;해보기</button>
+        </div>
+
+        <div class="archive-card" data-zone="골목">
+          <div class="archive-card-icon">🔵</div>
+          <div class="archive-card-title">구슬치기</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">땅에 원을 그리고 구슬을 넣은 뒤, 밖에서 자기 구슬로 쳐서 원 안의 구슬을 밖으로 내보내면 그 구슬을 가졌다. 탄성과 조준이 핵심.</div>
+          <button class="archive-play-btn" data-play="marbles">▶&nbsp;해보기</button>
+        </div>
+
+        <div class="archive-card" data-zone="골목">
+          <div class="archive-card-icon">🪨</div>
+          <div class="archive-card-title">사방치기</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">바닥에 격자를 그리고 돌을 순서대로 칸에 던진 뒤 한 발로 뛰어 돌아오는 게임. 돌이 선 위에 닿으면 실격이었다.</div>
+          <button class="archive-play-btn" data-play="hopscotch">▶&nbsp;해보기</button>
+        </div>
+
+        <div class="archive-card" data-zone="골목">
+          <div class="archive-card-icon">🖐</div>
+          <div class="archive-card-title">공기놀이</div>
+          <div class="archive-card-zone">골목</div>
+          <div class="archive-card-desc">다섯 개의 작은 공기알을 던지고 받으며 단계를 올리는 게임. 손재주와 순발력이 필요했다. 플라스틱 공기알 속에 쇳조각이 들어있어 묵직한 소리가 났다.</div>
+          <button class="archive-play-btn" data-play="gonggi">▶&nbsp;해보기</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- ══ COMING-SOON MODAL (공통 — 준비 중 놀이용) ══════ -->
+  <div class="coming-overlay" id="coming-overlay" role="dialog" aria-modal="true">
+    <div class="coming-modal">
+      <button class="coming-close" id="coming-close" aria-label="닫기">✕</button>
+      <div class="coming-emoji" id="coming-emoji">🎮</div>
+      <h2 class="coming-title" id="coming-title">게임 제목</h2>
+      <div class="coming-desc" id="coming-desc">설명</div>
+      <div class="coming-badge">⏳ 준비 중</div>
+      <p class="coming-note">조만간 만나볼 수 있어요!</p>
+    </div>
+  </div>
+
+
+  <!-- ══ SCRIPTS ═════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="games/dalgoona.js"></script>
+  <script src="games/paengyi.js"></script>
+  <script src="games/jump.js"></script>
+  <script src="games/rubber.js"></script>
+  <script src="games/tug.js"></script>
+  <script src="games/biseok.js"></script>
+  <script src="games/swing.js"></script>
+  <script src="games/seesaw.js"></script>
+  <script src="games/junglegym.js"></script>
+  <script src="games/slide.js"></script>
+  <script src="games/gacha.js"></script>
+  <script src="games/ddakkji.js"></script>
+  <script src="games/marbles.js"></script>
+  <script src="games/hopscotch.js"></script>
+  <script src="games/spinner.js"></script>
+  <script src="games/gonggi.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>

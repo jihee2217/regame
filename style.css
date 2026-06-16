@@ -1,0 +1,1551 @@
+@font-face {
+    font-family: 'OngleipKonkon';
+    src: url('fonts/Ownglyph_corncorn-Rg.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/gh/projectnoonnu/2412-1@1.0/Ownglyph_corncorn-Rg.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Ownglyph_corncorn-Rg.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/gh/projectnoonnu/2412-1@1.0/Ownglyph_corncorn-Rg.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+
+/* =========================================
+   7080 골목 — 디자인 시스템
+   Font: OngleipKonkon | Style: Flat, Vivid
+   ========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font: 'OngleipKonkon', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ── 따뜻한 동화풍 팔레트 (배경 일러스트 기준) ── */
+  /* 캔디 액센트 (차양·간판에서 추출) */
+  --candy-red: #e5564a;
+  --candy-amber: #f0a93c;
+  --candy-yellow: #f6cf57;
+  --candy-green: #5aa05a;
+  --candy-blue: #5aa9e6;
+  --candy-teal: #3fc4d0;
+  --candy-purple: #b07ad0;
+  --sky: #a9d6e8;
+
+  /* 종이/크림 표면 (밝은 면) */
+  --paper: #fbf4e6;
+  --paper-2: #f3e7cf;
+  --cream-line: #e7d7b6;
+  --ink: #4a3a2c;          /* 밝은 면 위 본문 */
+  --ink-soft: #9a866b;     /* 밝은 면 위 보조 */
+
+  /* 에스프레소 (어두운 면 / 오버레이) — 네이비 대신 따뜻한 갈색 */
+  --espresso: #2a2018;
+  --espresso-2: #392a1c;
+  --cream-text: #f7efe0;
+  --cream-text-soft: rgba(247, 239, 224, 0.6);
+
+  /* 별칭 (기존 컴포넌트 호환) */
+  --red: var(--candy-red);
+  --green: var(--candy-green);
+  --green-dark: #3f7a3f;
+  --header-h: 60px;
+  --header-bg: var(--espresso);
+  --white: var(--cream-text);
+  --text: var(--ink);
+  --text-muted: var(--cream-text-soft);
+  --overlay: rgba(42, 32, 24, 0.82);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-soft: 0 10px 30px rgba(74, 50, 28, 0.18);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--header-bg);
+  user-select: none;
+}
+
+/* -- HEADER ----------------------- */
+/*
+  헤더: 화면 상단 중앙에 부유하는 glassmorphism 바
+  배경이 뒤로 비쳐 보이는 투명 유리 효과
+*/
+.site-header {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: calc(100vw - 48px);
+  height: 52px;
+  background: rgba(10, 12, 25, 0.42);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 200;
+  white-space: nowrap;
+  gap: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.3px;
+}
+
+.site-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Zone Dots */
+.zone-nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.zone-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s;
+}
+
+.zone-dot.active {
+  background: var(--white);
+  transform: scale(1.6);
+}
+
+/* Sound button */
+.sound-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.sound-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sound-btn.muted {
+  opacity: 0.45;
+}
+
+/* Archive FAB */
+.archive-fab {
+  padding: 5px 13px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.2px;
+}
+
+.archive-fab:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* -- PANORAMA --------------------- */
+.panorama-container {
+  position: fixed;
+  top: 0;
+  /* fullscreen — 헤더 뒤로 배경 비침 */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.panorama-container::-webkit-scrollbar {
+  display: none;
+}
+
+.panorama-world {
+  display: inline-block;
+  height: 100%;
+  position: relative;
+}
+
+.world-bg {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+.zone-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Zone label overlay (top-left) */
+.zone-label {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.zone-label-name {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.zone-label-desc {
+  margin-top: 6px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+  font-weight: 400;
+  max-width: 300px;
+  line-height: 1.55;
+}
+
+/* Bottom gradient + buttons */
+.zone-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 0 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.52) 0%, transparent 100%);
+  z-index: 10;
+}
+
+/* ── GAME BUTTONS ─────────────────────── */
+.game-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: rgba(255, 255, 255, 0.94);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.2px;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+}
+
+.game-btn:hover {
+  background: var(--red);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(229, 57, 53, 0.42);
+}
+
+.game-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ── SCROLL HINT ──────────────────────── */
+.scroll-hint {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(10, 12, 25, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 7px 16px;
+  z-index: 50;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: hint-appear 5s ease forwards;
+}
+
+.scroll-hint::before {
+  content: '←';
+  animation: scroll-nudge 1.4s ease-in-out infinite alternate;
+}
+.scroll-hint::after {
+  content: '→';
+  animation: scroll-nudge 1.4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes scroll-nudge {
+  from { transform: translateX(0); opacity: 0.6; }
+  to   { transform: translateX(4px); opacity: 1; }
+}
+
+@keyframes hint-appear {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  12%  { opacity: 1; transform: translateX(-50%) translateY(0); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── MODAL ────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 18, 0.75);
+  backdrop-filter: blur(12px) saturate(1.3);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-overlay.active .modal-container {
+  transform: scale(1) translateY(0);
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--espresso);
+  width: 100%;
+  max-width: 1100px;
+  height: 90vh;
+  max-height: 820px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7),
+              0 0 0 1px rgba(255, 255, 255, 0.06),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transform: scale(0.95) translateY(12px);
+  transition: transform 0.32s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* ── 모달 헤더 ── */
+.modal-header {
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--espresso-2) 0%, var(--espresso) 100%);
+}
+
+.modal-header-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.modal-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--cream-text);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 안내 문구 pill */
+.modal-instruction {
+  font-size: 15px;
+  color: rgba(247, 239, 224, 0.55);
+  line-height: 1.4;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 닫기 버튼 */
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  font-size: 18px;
+  color: rgba(247, 239, 224, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s;
+  line-height: 1;
+  font-family: var(--font);
+}
+
+.modal-close:hover {
+  background: rgba(229, 86, 74, 0.25);
+  border-color: rgba(229, 86, 74, 0.5);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+/* ── 캔버스 영역 ── */
+.modal-canvas-wrap {
+  background: #1c1a18;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── 모달 푸터 ── */
+.modal-footer {
+  padding: 11px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  background: linear-gradient(0deg, var(--espresso-2) 0%, var(--espresso) 100%);
+}
+
+/* 점수/상태 표시 — 강조 배지 */
+#score-display {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--candy-amber);
+  font-family: var(--font);
+  padding: 5px 14px;
+  background: rgba(240, 169, 60, 0.12);
+  border: 1px solid rgba(240, 169, 60, 0.25);
+  border-radius: 20px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  transition: all 0.22s;
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.4;
+}
+
+#score-display:empty {
+  display: none;
+}
+
+/* 다시 하기 버튼 */
+.reset-btn {
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cream-text);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  transition: all 0.18s cubic-bezier(0.34, 1.5, 0.64, 1);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.reset-btn:hover {
+  background: var(--candy-red);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(229, 86, 74, 0.4);
+}
+
+.reset-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── ARCHIVE ──────────────────────────── */
+.archive-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 18, 0.96);
+  z-index: 900;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.archive-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.archive-content {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 72px 40px 90px;
+}
+
+.archive-close {
+  position: sticky;
+  top: 28px;
+  float: right;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255,255,255,0.8);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -40px;
+  transition: all 0.18s;
+}
+
+.archive-close:hover {
+  background: rgba(229, 86, 74, 0.25);
+  border-color: rgba(229, 86, 74, 0.45);
+  color: #fff;
+}
+
+/* 도감 헤더 */
+.archive-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.archive-h {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 6px;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+
+.archive-sub {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* 구역 필터 태그 */
+.archive-filter {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.filter-tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.6);
+  transition: all 0.18s;
+  font-family: var(--font);
+}
+
+.filter-tag.active,
+.filter-tag:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* 구역 색상 강조선 */
+.archive-card[data-zone="문방구"] { --zone-color: var(--candy-amber); }
+.archive-card[data-zone="골목"]   { --zone-color: var(--candy-green); }
+.archive-card[data-zone="놀이터"] { --zone-color: var(--candy-blue); }
+
+.archive-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 3px solid var(--zone-color, rgba(255,255,255,0.18));
+  border-radius: 14px;
+  padding: 24px;
+  transition: all 0.22s cubic-bezier(0.34, 1.36, 0.64, 1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  border-top-color: var(--zone-color, rgba(255,255,255,0.35));
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.archive-card-icon {
+  font-size: 38px;
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.archive-card-title {
+  font-size: 22.5px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+
+.archive-card-zone {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--zone-color, rgba(255,255,255,0.5));
+  letter-spacing: 0.3px;
+  margin-bottom: 12px;
+  padding: 3px 10px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.archive-card-desc {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.58);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.archive-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 9px 18px;
+  background: var(--zone-color, var(--candy-red));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.1px;
+  width: fit-content;
+  opacity: 0.92;
+}
+
+.archive-play-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+
+/* 구버전 호환 (archive-play-link → archive-play-btn으로 이전) */
+.archive-play-link {
+  display: none;
+}
+
+/* -- PLAYGROUND SPRITE (놀이터 배경 이미지) -- */
+.playground-sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('images/playground.png');
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  background-position: center top;
+  cursor: default;
+}
+
+/* 놀이터 핫스팟 */
+.playground-hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  outline: 2px dashed rgba(100, 220, 120, 0.7);
+  /* 디버그용 */
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.playground-hotspot:hover {
+  background: rgba(100, 230, 130, 0.13);
+  box-shadow: 0 0 0 3px rgba(80, 220, 100, 0.45),
+    inset 0 0 28px rgba(80, 220, 100, 0.08);
+}
+
+.playground-hotspot::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 12, 25, 0.88);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.playground-hotspot:hover::after {
+  opacity: 1;
+}
+
+/*
+  놀이터 기구 위치 (playground.png 파노라마 ~3:1 기준, auto 100% center)
+
+  그네       : 좌중앙  left:13%  top:16%  w:20%  h:66%
+  시소       : 좌하단  left: 5%  top:60%  w:34%  h:36%
+  정글짐     : 중앙    left:39%  top:18%  w:23%  h:64%
+  미끄럼틀   : 우중앙  left:61%  top:16%  w:23%  h:66%
+  뺑뺑이     : 우하단  left:57%  top:53%  w:25%  h:44%
+*/
+#hspot-swing {
+  left: 13%;
+  top: 16%;
+  width: 20%;
+  height: 66%;
+}
+
+#hspot-seesaw {
+  left: 5%;
+  top: 60%;
+  width: 34%;
+  height: 36%;
+}
+
+#hspot-junglgym {
+  left: 39%;
+  top: 18%;
+  width: 23%;
+  height: 64%;
+}
+
+#hspot-slide {
+  left: 61%;
+  top: 16%;
+  width: 23%;
+  height: 66%;
+}
+
+#hspot-spinner {
+  left: 57%;
+  top: 53%;
+  width: 25%;
+  height: 44%;
+}
+
+/* ── GOLMOK SPRITE (골목 배경 이미지) ── */
+.golmok-sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('images/golmok.png');
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  background-position: center top;
+  cursor: default;
+}
+
+/* 골목 핫스팟 — 기본 스타일은 .sprite-hotspot 과 동일 */
+.golmok-hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  outline: 2px dashed rgba(255, 220, 80, 0.7);
+  /* 디버그용 — 위치 확인 후 제거 */
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.golmok-hotspot:hover {
+  background: rgba(255, 230, 60, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 220, 50, 0.5),
+    inset 0 0 28px rgba(255, 220, 50, 0.08);
+}
+
+.golmok-hotspot::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 12, 25, 0.88);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.golmok-hotspot:hover::after {
+  opacity: 1;
+}
+
+/*
+  골목 이미지 좌표 (golmok.png 비율 ~3:1, auto 100% center)
+  이미지 원본 기준 % 위치 — 화면에서 확인 후 미세 조정 필요
+
+  딱지치기  : 좌하단   left:4%   top:68%  w:14% h:28%
+  구슬치기  : 중앙좌   left:18%  top:56%  w:16% h:30%
+  팽이치기  : 좌중상   left:22%  top:28%  w:14% h:34%
+  줄넘기    : 중상     left:34%  top:14%  w:18% h:44%
+  고무줄놀이: 중우상   left:52%  top:14%  w:18% h:40%
+  공기놀이  : 중앙     left:36%  top:52%  w:18% h:28%
+  사방치기  : 중하     left:38%  top:68%  w:20% h:30%
+  줄다리기  : 우하     left:56%  top:60%  w:26% h:32%
+  비석치기  : 우하끝   left:80%  top:62%  w:18% h:32%
+*/
+#hspot-ddakkji {
+  left: 4%;
+  top: 68%;
+  width: 14%;
+  height: 28%;
+}
+
+#hspot-marbles {
+  left: 18%;
+  top: 56%;
+  width: 16%;
+  height: 30%;
+}
+
+#hspot-paengyi {
+  left: 22%;
+  top: 28%;
+  width: 14%;
+  height: 34%;
+}
+
+#hspot-jump {
+  left: 34%;
+  top: 14%;
+  width: 18%;
+  height: 44%;
+}
+
+#hspot-rubber {
+  left: 52%;
+  top: 14%;
+  width: 18%;
+  height: 40%;
+}
+
+#hspot-gonggi {
+  left: 36%;
+  top: 52%;
+  width: 18%;
+  height: 28%;
+}
+
+#hspot-hopscotch {
+  left: 38%;
+  top: 68%;
+  width: 20%;
+  height: 30%;
+}
+
+#hspot-tug {
+  left: 56%;
+  top: 60%;
+  width: 26%;
+  height: 32%;
+}
+
+#hspot-biseok {
+  left: 80%;
+  top: 62%;
+  width: 18%;
+  height: 32%;
+}
+
+/* ── COMING-SOON MODAL (공통) ── */
+.coming-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 32, 24, 0.78);
+  backdrop-filter: blur(10px) saturate(1.3);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.coming-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.coming-modal {
+  position: relative;
+  background: linear-gradient(145deg, var(--espresso), var(--espresso-2));
+  border: 1px solid rgba(240, 169, 60, 0.22);
+  border-radius: 22px;
+  padding: 48px 52px 44px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65),
+              0 0 0 1px rgba(240, 169, 60, 0.08),
+              inset 0 1px 0 rgba(255,255,255,0.05);
+  animation: modal-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.coming-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+  line-height: 1;
+}
+
+.coming-close:hover {
+  background: rgba(229, 86, 74, 0.2);
+  border-color: rgba(229, 86, 74, 0.4);
+  color: #fff;
+}
+
+.coming-emoji {
+  font-size: 58px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 16px rgba(240, 169, 60, 0.3));
+  animation: candy-float 3s ease-in-out infinite;
+}
+
+.coming-title {
+  font-size: 29px;
+  font-weight: 800;
+  color: var(--cream-text);
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.coming-desc {
+  font-size: 15.5px;
+  color: rgba(247, 239, 224, 0.6);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.coming-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(240, 169, 60, 0.18);
+  border: 1px solid rgba(240, 169, 60, 0.35);
+  color: var(--candy-amber);
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+
+.coming-note {
+  font-size: 14px;
+  color: rgba(247, 239, 224, 0.3);
+}
+
+/* ── SHOP SPRITE (문방구 배경 이미지) ── */
+/*
+  munbanggu.png: 넘은 파노라마 이미지 (3:1 비율)
+  - 상하: 100% 보이게 (auto 100%)
+  - 좌우: 가운데 정렬, 넘치는 부분 잔림
+*/
+.shop-sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('images/munbanggu.png');
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  /* 상하 꽉 채움, 좌우 잔림 */
+  background-position: center top;
+  /* 가운데 정렬 */
+  cursor: default;
+}
+
+/* ── SPRITE HOTSPOTS (transparent click zones) ── */
+/*
+  Image: 1920 × 1080 single frame.
+  뽑기  영역 (빨간+파란 뽑기 기계 + 간판):
+    x: 770px, y: 330px, w: 320px, h: 450px
+    → left=770/1920≈40.1%  top=330/1080≈30.6%
+      width=320/1920≈16.7% height=450/1080≈41.7%
+  달고나 영역 (오른쪽 코너 가판):
+    x: 1050px, y: 280px, w: 430px, h: 520px
+    → left=1050/1920≈54.7% top=280/1080≈25.9%
+      width=430/1920≈22.4%  height=520/1080≈48.1%
+*/
+.sprite-hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  /* 위치 확인용 디버그 outline — 위치 맞으면 아래 줄 주석 처리 */
+  outline: 2px dashed rgba(255, 200, 0, 0.75);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.sprite-hotspot:hover {
+  background: rgba(255, 230, 60, 0.13);
+  box-shadow: 0 0 0 3px rgba(255, 220, 50, 0.45),
+    inset 0 0 24px rgba(255, 220, 50, 0.08);
+}
+
+/* === 오브젝트 공통 스티커 효과 및 애니메이션 === */
+.sprite-obj {
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+  /* 부드러운 페이드인 애니메이션을 위해 투명(alpha: 0) 상태로 형태만 잡아둠 */
+  filter: drop-shadow(3px 3px 0 rgba(255, 252, 240, 0)) drop-shadow(-3px -3px 0 rgba(255, 252, 240, 0)) drop-shadow(3px -3px 0 rgba(255, 252, 240, 0)) drop-shadow(-3px 3px 0 rgba(255, 252, 240, 0)) drop-shadow(0 15px 20px rgba(0, 0, 0, 0));
+}
+
+.sprite-obj:hover {
+  /* 마우스 오버 시 살짝 커지면서 기울어지고 떠오름 */
+  transform: scale(1.05) rotate(-3deg) translateY(-6px);
+  /* 투명했던 테두리와 그림자의 불투명도가 올라가며 나타남 */
+  filter: drop-shadow(3px 3px 0 rgba(255, 252, 240, 1)) drop-shadow(-3px -3px 0 rgba(255, 252, 240, 1)) drop-shadow(3px -3px 0 rgba(255, 252, 240, 1)) drop-shadow(-3px 3px 0 rgba(255, 252, 240, 1)) drop-shadow(0 15px 20px rgba(0, 0, 0, 0.4));
+}
+
+/* 뽑기 분리 이미지 (자체가 버튼) */
+.obj-gacha {
+  position: absolute;
+  width: 36vh;
+  /* 원하시는 크기로 조정 (예: 달고나보다 약간 작거나 같게) */
+  height: auto;
+  left: calc(50% - 87vh);
+  bottom: 22vh;
+}
+
+/* 달고나 분리 이미지 (자체가 버튼) */
+.obj-dalgoona {
+  position: absolute;
+  /* 가로 480px 요구사항 반영: 1080px 기준 480px은 약 44.4vh */
+  width: 46vh;
+  height: auto;
+  /* 왼쪽 아래 배치 (배경 이미지의 중심 50% 기준으로 왼쪽으로 크게 이동) */
+  left: calc(50% - 120vh);
+  bottom: 17vh;
+}
+
+/* Hover tooltip labels on hotspots */
+.sprite-hotspot::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 12, 25, 0.85);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.sprite-hotspot:hover::after {
+  opacity: 1;
+}
+
+/* ── DALGOONA COMING-SOON MODAL ── */
+.dalgoona-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 25, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.dalgoona-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.dalgoona-modal {
+  position: relative;
+  background: linear-gradient(145deg, #2a1a08, #3d2410);
+  border: 1px solid rgba(255, 200, 80, 0.25);
+  border-radius: 20px;
+  padding: 48px 52px 44px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 180, 40, 0.1);
+  animation: modal-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes modal-pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.dalgoona-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+  line-height: 1;
+}
+
+.dalgoona-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.dalgoona-emoji {
+  font-size: 60px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 16px rgba(255, 180, 40, 0.5));
+  animation: candy-float 3s ease-in-out infinite;
+}
+
+@keyframes candy-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.dalgoona-title {
+  font-size: 31px;
+  font-weight: 800;
+  color: #fdd835;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 12px rgba(253, 216, 53, 0.4);
+}
+
+.dalgoona-subtitle {
+  font-size: 15px;
+  color: rgba(255, 220, 120, 0.7);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+.dalgoona-desc {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.dalgoona-desc p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+}
+
+.dalgoona-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #e65100, #ff8f00);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  letter-spacing: 0.2px;
+}
+
+.dalgoona-coming {
+  font-size: 14px;
+}
+
+/* ── PANORAMA WORLD HOTSPOT OVERRIDES ── */
+/* 단일 배경(background.png) 기준 비율로 좌표를 덮어씁니다. */
+.golmok-hotspot,
+.playground-hotspot {
+  z-index: 5;
+  /* 핫스팟이 위로 오도록 설정 */
+}
+
+/* 골목 구역 (약 30% ~ 65% 구간) */
+/* 딱지치기 분리 이미지 (자체가 버튼) */
+.obj-ddakkji {
+  position: absolute;
+  width: 24vh;
+  height: auto;
+  left: 34%;
+  bottom: 8vh;
+}
+
+#hspot-marbles {
+  left: 37%;
+  top: 56%;
+  width: 6%;
+  height: 30%;
+}
+
+#hspot-paengyi {
+  left: 40%;
+  top: 28%;
+  width: 5%;
+  height: 34%;
+}
+
+#hspot-jump {
+  left: 45%;
+  top: 14%;
+  width: 6%;
+  height: 44%;
+}
+
+#hspot-rubber {
+  left: 50%;
+  top: 14%;
+  width: 6%;
+  height: 40%;
+}
+
+/* 공기놀이 분리 이미지 (자체가 버튼) */
+.obj-gonggi {
+  position: absolute;
+  width: 23vh;
+  /* 공기놀이 오브젝트 크기 (원하시는 대로 수정하세요) */
+  height: auto;
+  left: 41%;
+  bottom: 14vh;
+}
+
+#hspot-hopscotch {
+  left: 53%;
+  top: 68%;
+  width: 6%;
+  height: 30%;
+}
+
+#hspot-tug {
+  left: 58%;
+  top: 60%;
+  width: 8%;
+  height: 32%;
+}
+
+#hspot-biseok {
+  left: 63%;
+  top: 62%;
+  width: 5%;
+  height: 32%;
+}
+
+/* 놀이터 구역 (약 70% ~ 95% 구간) */
+#hspot-swing {
+  left: 72%;
+  top: 16%;
+  width: 6%;
+  height: 66%;
+}
+
+#hspot-seesaw {
+  left: 77%;
+  top: 60%;
+  width: 8%;
+  height: 36%;
+}
+
+#hspot-junglgym {
+  left: 83%;
+  top: 18%;
+  width: 6%;
+  height: 64%;
+}
+
+#hspot-slide {
+  left: 88%;
+  top: 16%;
+  width: 6%;
+  height: 66%;
+}
+
+#hspot-spinner {
+  left: 93%;
+  top: 53%;
+  width: 6%;
+  height: 44%;
+}
+
+/* ── 준비 중(비활성) 게임 핫스팟 표시 ── */
+.coming-soon {
+  /* 배경을 거의 투명하게 두어 배경 이미지를 가리지 않음 */
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.coming-soon:hover {
+  background: rgba(255, 235, 160, 0.12);
+  box-shadow: 0 0 0 2px rgba(240, 169, 60, 0.4),
+              inset 0 0 20px rgba(240, 169, 60, 0.06);
+}
+
+/* 자물쇠 대신 작고 세련된 뱃지 */
+.coming-soon::before {
+  content: '준비 중';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(42, 32, 24, 0.82);
+  color: var(--candy-amber);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 6;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(240,169,60,0.3);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.coming-soon:hover::before {
+  opacity: 1;
+}
+
+/* 준비 중 스프라이트(이미지형)일 경우 약하게 흐리게 */
+img.coming-soon {
+  filter: grayscale(0.35) brightness(0.85);
+  opacity: 0.8;
+}
+
+/* ════════════════════════════════════════
+   반응형 — 모바일 / 태블릿 (P3)
+   파노라마는 height 기반이라 그대로 가로 스크롤 유지.
+   헤더·모달·도감만 좁은 폭에 맞춰 재배치.
+   ════════════════════════════════════════ */
+@media (max-width: 640px) {
+  /* 헤더: 좁은 폭에 맞춰 축약 */
+  .site-header {
+    top: 10px;
+    height: 46px;
+    max-width: calc(100vw - 20px);
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .header-left {
+    padding-right: 10px;
+    gap: 5px;
+  }
+  .site-title { font-size: 15px; }
+  .site-sub { display: none; }              /* 부제 숨김 */
+  .header-right { gap: 9px; }
+  .zone-dot { width: 8px; height: 8px; }    /* 터치 타깃 확대 */
+  .sound-btn { width: 32px; height: 32px; }
+  .archive-fab { padding: 6px 12px; font-size: 13px; }
+
+  /* 스크롤 힌트 반응형 */
+  .scroll-hint { bottom: 18px; font-size: 13px; padding: 6px 13px; }
+
+  /* 모달 헤더: 제목/설명 세로 스택 */
+  .modal-header { padding: 10px 14px 8px; gap: 10px; }
+  .modal-header-info { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .modal-title { font-size: 18px; white-space: normal; }
+  .modal-instruction { font-size: 13.5px; line-height: 1.35; }
+  .modal-close { width: 30px; height: 30px; font-size: 17px; }
+
+  /* 모달 푸터: 점수 텍스트가 길어도 줄바꿈 */
+  .modal-footer { padding: 9px 14px; gap: 10px; }
+  #score-display { font-size: 14px; line-height: 1.35; flex: 1 1 auto; min-width: 0; white-space: normal; }
+  .reset-btn { padding: 7px 16px; font-size: 14.5px; white-space: nowrap; flex-shrink: 0; }
+
+  /* 도감: 1열, 여백 축소 */
+  .archive-content { padding: 56px 16px 64px; }
+  .archive-header-row { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
+  .archive-h { font-size: 29px; }
+  .archive-sub { font-size: 14.5px; }
+  .archive-filter { flex-wrap: wrap; }
+  .archive-grid { grid-template-columns: 1fr; gap: 14px; }
+  .archive-card { padding: 18px; }
+  .archive-play-btn { width: 100%; justify-content: center; }
+
+  /* 준비중 모달 여백 축소 */
+  .coming-modal { padding: 36px 28px 32px; }
+  .coming-emoji { font-size: 48px; }
+  .coming-title { font-size: 24px; }
+}
+
+/* 터치 장치: 게임 캔버스에서 브라우저 기본 제스처(스크롤/줌) 억제 */
+@media (hover: none) and (pointer: coarse) {
+  #game-canvas { touch-action: none; }
+}
