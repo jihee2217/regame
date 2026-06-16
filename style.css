@@ -1156,8 +1156,8 @@ body {
   width: 36vh;
   /* 원하시는 크기로 조정 (예: 달고나보다 약간 작거나 같게) */
   height: auto;
-  left: calc(50% - 87vh);
-  bottom: 22vh;
+  left: calc(50% - 86vh);
+  bottom: 17.5vh;
 }
 
 /* 달고나 분리 이미지 (자체가 버튼) */
@@ -1167,8 +1167,8 @@ body {
   width: 46vh;
   height: auto;
   /* 왼쪽 아래 배치 (배경 이미지의 중심 50% 기준으로 왼쪽으로 크게 이동) */
-  left: calc(50% - 120vh);
-  bottom: 17vh;
+  left: calc(50% - 121vh);
+  bottom: 13vh;
 }
 
 /* Hover tooltip labels on hotspots */
@@ -1342,8 +1342,8 @@ body {
   position: absolute;
   width: 24vh;
   height: auto;
-  left: 34%;
-  bottom: 8vh;
+  left: 33%;
+  bottom: 5vh;
 }
 
 #hspot-marbles {
@@ -1380,8 +1380,8 @@ body {
   width: 23vh;
   /* 공기놀이 오브젝트 크기 (원하시는 대로 수정하세요) */
   height: auto;
-  left: 41%;
-  bottom: 14vh;
+  left: 42.5%;
+  bottom: 5vh;
 }
 
 #hspot-hopscotch {
