@@ -41,71 +41,77 @@
       <!-- ========================================== -->
       
       <!-- 뽑기 -->
-      <img
-        src="images/gacha.png"
-        class="sprite-obj obj-gacha"
+      <div
+        class="sprite-obj-wrap obj-gacha"
         id="obj-gacha"
-        alt="행운의 뽑기"
         onclick="openGame('gacha')"
         role="button"
         tabindex="0"
+        data-label="문방구 뽑기"
       >
+        <img src="images/gacha.png" class="sprite-obj" alt="행운의 뽑기">
+      </div>
       
       <!-- 달고나 -->
-      <img
-        src="images/dalgona.png"
-        class="sprite-obj obj-dalgoona"
+      <div
+        class="sprite-obj-wrap obj-dalgoona"
         id="obj-dalgoona"
-        alt="달고나 화덕"
         onclick="openGame('dalgoona')"
         role="button"
         tabindex="0"
+        data-label="달고나"
       >
+        <img src="images/dalgona.png" class="sprite-obj" alt="달고나 화덕">
+      </div>
 
       <!-- 골목 놀이 핫스팟 (나중에 이미지로 교체할 수 있도록 공통 클래스 적용) -->
       <!-- 딱지치기 (이미지 자체가 버튼) -->
-      <img
-        src="images/ddakkji.png"
-        class="sprite-obj obj-ddakkji"
+      <div
+        class="sprite-obj-wrap obj-ddakkji"
         id="obj-ddakkji"
-        alt="딱지치기"
         onclick="openGame('ddakkji')"
         role="button"
         tabindex="0"
+        data-label="딱지치기"
       >
+        <img src="images/ddakkji.png" class="sprite-obj" alt="딱지치기">
+      </div>
       <!-- 구슬치기 (이미지 자체가 버튼) -->
-      <img
-        src="images/marbles.png"
-        class="sprite-obj obj-marbles"
+      <div
+        class="sprite-obj-wrap obj-marbles"
         id="obj-marbles"
-        alt="구슬치기"
         onclick="openGame('marbles')"
         role="button"
         tabindex="0"
+        data-label="구슬치기"
       >
+        <img src="images/marbles.png" class="sprite-obj" alt="구슬치기">
+      </div>
       <button class="golmok-hotspot" id="hspot-paengyi" aria-label="팽이치기" onclick="openGame('paengyi')"></button>
       <button class="golmok-hotspot" id="hspot-jump" aria-label="줄넘기" onclick="openGame('jump')"></button>
       <button class="golmok-hotspot" id="hspot-rubber" aria-label="고무줄놀이" onclick="openGame('rubber')"></button>
       <!-- 공기놀이 (이미지 자체가 버튼) -->
-      <img
-        src="images/gonggi.png"
-        class="sprite-obj obj-gonggi"
+      <div
+        class="sprite-obj-wrap obj-gonggi"
         id="obj-gonggi"
-        alt="공기놀이"
         onclick="openGame('gonggi')"
         role="button"
         tabindex="0"
+        data-label="공기놀이"
       >
+        <img src="images/gonggi.png" class="sprite-obj" alt="공기놀이">
+      </div>
       <!-- 사방치기 (이미지 자체가 버튼) -->
-      <img
-        src="images/hopscotch.png"
-        class="sprite-obj obj-hopscotch"
+      <div
+        class="sprite-obj-wrap obj-hopscotch"
         id="obj-hopscotch"
-        alt="사방치기"
         onclick="openGame('hopscotch')"
         role="button"
         tabindex="0"
+        data-label="사방치기"
       >
+        <img src="images/hopscotch.png" class="sprite-obj" alt="사방치기">
+      </div>
       <button class="golmok-hotspot" id="hspot-tug" aria-label="줄다리기" onclick="openGame('tug')"></button>
       <button class="golmok-hotspot" id="hspot-biseok" aria-label="비석치기" onclick="openGame('biseok')"></button>
 
