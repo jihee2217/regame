@@ -923,12 +923,7 @@ body {
   height: 28%;
 }
 
-#hspot-marbles {
-  left: 18%;
-  top: 56%;
-  width: 16%;
-  height: 30%;
-}
+/* #hspot-marbles removed */
 
 #hspot-paengyi {
   left: 22%;
@@ -958,12 +953,7 @@ body {
   height: 28%;
 }
 
-#hspot-hopscotch {
-  left: 38%;
-  top: 68%;
-  width: 20%;
-  height: 30%;
-}
+/* #hspot-hopscotch removed */
 
 #hspot-tug {
   left: 56%;
@@ -1346,11 +1336,13 @@ body {
   bottom: 5vh;
 }
 
-#hspot-marbles {
-  left: 37%;
-  top: 56%;
-  width: 6%;
-  height: 30%;
+/* 구슬치기 분리 이미지 (자체가 버튼) */
+.obj-marbles {
+  position: absolute;
+  width: 22vh;
+  height: auto;
+  left: 36.5%;
+  bottom: 5vh;
 }
 
 #hspot-paengyi {
@@ -1384,11 +1376,13 @@ body {
   bottom: 5vh;
 }
 
-#hspot-hopscotch {
-  left: 53%;
-  top: 68%;
-  width: 6%;
-  height: 30%;
+/* 사방치기 분리 이미지 (자체가 버튼) */
+.obj-hopscotch {
+  position: absolute;
+  width: 24vh;
+  height: auto;
+  left: 51.5%;
+  bottom: 5vh;
 }
 
 #hspot-tug {
